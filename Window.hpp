@@ -33,6 +33,7 @@ namespace vw
             VkExtent2D getExtent() { return {static_cast<uint32_t>(width), static_cast<uint32_t>(height)}; }
             bool wasResized(){return frameBafferResized;};
             void resetWindowResizedFlag(){frameBafferResized = false;};
+            GLFWwindow *getGLFWWindowPointer() const {return window;}
             
     };
 
