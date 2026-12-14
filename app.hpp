@@ -1,0 +1,38 @@
+#include "Window.hpp"
+#include "device.hpp"
+#include "renderer.hpp"
+#include "game_object.hpp"
+#include "render_system.hpp"
+#include <glm/gtc/constants.hpp>
+
+#include <memory>
+#include <stdexcept>
+
+namespace vw
+{
+    class app
+    {
+    private:
+        int width = 800;
+        int height = 600;
+        Window window{width, height, "Vulkan Window"};
+        Device device{window};
+        Renderer renderer{window,device};
+        std::unique_ptr<SwapChain> swapChain;
+        std::vector<VkCommandBuffer> commandBuffers;
+        std::vector<GameObject> gameObjects;
+
+        void loadGameObjects();
+
+        public:
+
+        app();
+
+        ~app();
+
+        app(const app&) = delete;
+        app& operator=(const app&) = delete;
+
+        void run();
+    };
+};

@@ -1,0 +1,10 @@
+# ninja log v7
+14	1134	8188106021864295	CMakeFiles/VulkanProject.dir/main.cpp.obj	2f114ca4b7050764
+1325	1533	8188107550807838	VulkanProject.exe	cb227ff2b12d5da
+13	1163	8182873544245045	CMakeFiles/VulkanProject.dir/Window.cpp.obj	e5915b66ddbc8607
+3	201	8189598795110099	build.ninja	928984405314ab9c
+3	229	8182081011070343	C:/C++/vulkan/1/cmake_install.cmake	d2c6269525aab7da
+14	1111	8182884552792523	CMakeFiles/VulkanProject.dir/pipeline.cpp.obj	34e2e1b6f1bf633a
+3	201	8182476705774059	C:/C++/vulkan/2/cmake_install.cmake	928984405314ab9c
+27	2419	8182873544385063	CMakeFiles/VulkanProject.dir/device.cpp.obj	ade701c477af9171
+10	1325	8188107537658589	CMakeFiles/VulkanProject.dir/swap_chain.cpp.obj	a7d383ed56a3b002
