@@ -1,4 +1,6 @@
 #include "model.hpp"
+#define TINYOBJLOADER_IMPLEMENTATION
+#include "tiny_obj_loader.h"
 
 namespace vw
 {
@@ -100,5 +102,79 @@ namespace vw
             vkCmdBindIndexBuffer(commandBuffer, indexBuffer, 0, VK_INDEX_TYPE_UINT32);
         }
     }
+
+    std::unique_ptr<Model> Model::creatModelFomeFile(Device &device, const std::string &filePath)
+    {
+        Builder builder{};
+        builder.LoadModel(filePath);
+        return std::make_unique<Model>(device,builder);
+    };
+
+
+    void Model::Builder::LoadModel(const std::string &fileName)
+    {
+        tinyobj::attrib_t attrib;
+        std::vector<tinyobj::shape_t> shapes;
+        std::vector<tinyobj::material_t> materials;
+        std::string warn,err;
+
+        if(!tinyobj::LoadObj(&attrib,&shapes,&materials, &err, fileName.c_str()))
+        {
+            throw std::runtime_error(err);
+        }
+
+        vertices.clear();
+        indices.clear();
+
+        std::unordered_map<Vertex, uint32_t> uniqueVertices{0};
+
+        for (const auto &shape : shapes)
+        {
+            for(const auto &index : shape.mesh.indices)
+            {
+                Vertex vert{};
+
+                if(index.vertex_index >= 0 )
+                {
+                    vert.pos = {
+                        attrib.vertices[3*index.vertex_index + 0],
+                        attrib.vertices[3*index.vertex_index + 1],
+                        attrib.vertices[3*index.vertex_index + 2]
+                    };
+
+                    vert.color = {1.0f,1.0f,1.0f};
+
+                }
+
+                
+
+                if(index.normal_index >= 0 )
+                {
+                    vert.normal = {
+                        attrib.normals[3*index.vertex_index + 0],
+                        attrib.normals[3*index.vertex_index + 1],
+                        attrib.normals[3*index.vertex_index + 2]
+                    };
+                }
+
+                if(index.texcoord_index >= 0 )
+                {
+                    vert.uv = {
+                        attrib.texcoords[2*index.vertex_index + 0],
+                        attrib.texcoords[2*index.vertex_index + 1]
+                    };
+                }
+
+                if(uniqueVertices.count(vert) == 0)
+                {
+                    uniqueVertices[vert] =static_cast<uint32_t>(vertices.size());
+                    vertices.push_back(vert);
+                }
+                indices.push_back(uniqueVertices[vert]);
+
+            }
+        }
+
+    };
 
 };

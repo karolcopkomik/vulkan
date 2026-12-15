@@ -1,11 +1,16 @@
 #pragma once 
 
 #include "device.hpp"
+#include "utils.hpp"
 
+#define GLM_ENABLE_EXPERIMENTAL
 #define GLM_FORCE_RADIANS
 #define GLM_FORCE_DEPTH_ZERO_TO_ONE
 #include <glm/glm.hpp>
+#include <glm/gtx/hash.hpp>
 #include <vector>
+#include <memory>
+#include <unordered_map>
 
 namespace vw
 {
@@ -17,6 +22,8 @@ namespace vw
         {
             glm::vec3 pos;
             glm::vec3 color;
+            glm::vec3 normal{};
+            glm::vec2 uv{};
 
             static std::vector<VkVertexInputBindingDescription> getBindingDescriptions()
             {
@@ -43,6 +50,12 @@ namespace vw
 
                 return attributeDescriptions;
             }
+
+            bool operator==(const Vertex &other) const
+            {
+                return pos == other.pos && color == other.color && normal == other.normal && uv == other.uv;
+            };
+
         };
 
 
@@ -50,7 +63,12 @@ namespace vw
             {
                 std::vector<Vertex> vertices{};
                 std::vector<uint32_t> indices{};
+
+                void LoadModel(const std::string &fileName);
+
             };
+
+            static std::unique_ptr<Model> creatModelFomeFile(Device &device, const std::string &filePath);
             
 
 
@@ -78,3 +96,17 @@ namespace vw
             uint32_t indexCount;
     };
 };
+
+namespace std
+{
+    template<>
+    struct hash<vw::Model::Vertex>
+    {
+        size_t operator()(const vw::Model::Vertex& vert) const
+        {
+            size_t seed = 0;
+            vw::hashCombine(seed, vert.pos, vert.color, vert.normal, vert.uv);
+            return seed;
+        }
+    };
+}
