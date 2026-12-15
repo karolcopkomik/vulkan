@@ -17,7 +17,7 @@ add_executable(VulkanProject
     swap_chain.cpp
     device.cpp
     model.cpp
-    # game_object.cpp
+    game_object.cpp
     renderer.cpp
     render_system.cpp
     camera.cpp

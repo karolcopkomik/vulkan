@@ -12,7 +12,7 @@ namespace vw
 {
     void app::loadGameObjects()
         {
-            std::shared_ptr<Model> model = Model::creatModelFomeFile(device,"models/smooth_vase.obj");
+            std::shared_ptr<Model> model = Model::creatModelFomeFile(device,"models/flat_vase.obj");
 
             auto cube = GameObject::creatGameObject();
             cube.model = model;
