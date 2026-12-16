@@ -1,16 +1,19 @@
 # ninja log v7
 12	1577	8190628599577455	CMakeFiles/VulkanProject.dir/Window.cpp.obj	66e6b0e3e52af693
 24	4984	8191393550760860	CMakeFiles/VulkanProject.dir/model.cpp.obj	3fcf3ec01e99f5d2
-11	1290	8191406345463054	CMakeFiles/VulkanProject.dir/main.cpp.obj	63e9bae8e5c84eb9
-18	1390	8191406345543595	CMakeFiles/VulkanProject.dir/render_system.cpp.obj	500f66096aa42026
+11	1271	8191453109334537	CMakeFiles/VulkanProject.dir/main.cpp.obj	63e9bae8e5c84eb9
+19	1328	8191453109419741	CMakeFiles/VulkanProject.dir/render_system.cpp.obj	500f66096aa42026
 33	2066	8190628599797481	CMakeFiles/VulkanProject.dir/renderer.cpp.obj	2450c327cde9445e
 17	1729	8191393550690890	CMakeFiles/VulkanProject.dir/pipeline.cpp.obj	df9b25a454bbdf53
-11	1373	8191415063209913	CMakeFiles/VulkanProject.dir/app.cpp.obj	e36fa0307fdd4994
+10	1704	8191473322487974	CMakeFiles/VulkanProject.dir/app.cpp.obj	e36fa0307fdd4994
 27	2185	8190664707703843	CMakeFiles/VulkanProject.dir/swap_chain.cpp.obj	d560acb8aa2e3cf7
 24	2917	8190628599697466	CMakeFiles/VulkanProject.dir/device.cpp.obj	c43e687ef5961585
-1373	1605	8191415076830950	VulkanProject.exe	1aec0d69d7c6bab8
+1704	1967	8191473339436515	VulkanProject.exe	510191826c4aae44
 4	21	8189617915519105	clean	7cad43144eea5c8
 42	1262	8190628599877463	CMakeFiles/VulkanProject.dir/camera.cpp.obj	141366923bf46484
 38	1503	8191393550900875	CMakeFiles/VulkanProject.dir/keyboard_handler.cpp.obj	8d1e284e4c4a19f
 28	1498	8191393550800869	CMakeFiles/VulkanProject.dir/game_object.cpp.obj	72d1abfe9fb3e580
 20	1244	8191393550720861	CMakeFiles/VulkanProject.dir/buffer.cpp.obj	df68084bfa02e7de
+18	1276	8191440825755250	CMakeFiles/VulkanProject.dir/descriptors.cpp.obj	e007947d1c7d659
+10	1540	8191474107833182	CMakeFiles/VulkanProject.dir/app.cpp.obj	e36fa0307fdd4994
+1540	1734	8191474123125518	VulkanProject.exe	510191826c4aae44

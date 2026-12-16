@@ -23,7 +23,7 @@ add_executable(VulkanProject
     render_system.cpp
     camera.cpp
     keyboard_handler.cpp
-    buffer.cpp
+    descriptors.cpp
 )
 
 target_link_libraries(VulkanProject PRIVATE

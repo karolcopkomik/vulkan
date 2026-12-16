@@ -19,7 +19,7 @@ namespace vw
         std::vector<VkCommandBuffer> commandBuffers;
 
 
-        void createPipelinelayout();
+        void createPipelinelayout(VkDescriptorSetLayout globalSetLayout);
 
         void createPipeline(VkRenderPass renderPass);
         
@@ -27,7 +27,7 @@ namespace vw
 
         void renderGameObjects(FrameInfo &frameInfo , std::vector<GameObject> &gameObjects);
 
-        RenderSystem(Device &device,VkRenderPass renderPass);
+        RenderSystem(Device &device,VkRenderPass renderPass, VkDescriptorSetLayout globalSetLayout);
 
         ~RenderSystem();
 

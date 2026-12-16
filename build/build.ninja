@@ -166,6 +166,15 @@ build CMakeFiles/VulkanProject.dir/keyboard_handler.cpp.obj: CXX_COMPILER__Vulka
   OBJECT_FILE_DIR = CMakeFiles\VulkanProject.dir
   TARGET_SUPPORT_DIR = CMakeFiles\VulkanProject.dir
 
+build CMakeFiles/VulkanProject.dir/descriptors.cpp.obj: CXX_COMPILER__VulkanProject_unscanned_Release C$:/C++/vulkan/5/descriptors.cpp || cmake_object_order_depends_target_VulkanProject
+  CONFIG = Release
+  DEFINES = -DGLFW_DLL
+  DEP_FILE = CMakeFiles\VulkanProject.dir\descriptors.cpp.obj.d
+  FLAGS = -O3 -DNDEBUG -std=gnu++17
+  OBJECT_DIR = CMakeFiles\VulkanProject.dir
+  OBJECT_FILE_DIR = CMakeFiles\VulkanProject.dir
+  TARGET_SUPPORT_DIR = CMakeFiles\VulkanProject.dir
+
 
 # =============================================================================
 # Link build statements for EXECUTABLE target VulkanProject
@@ -174,7 +183,7 @@ build CMakeFiles/VulkanProject.dir/keyboard_handler.cpp.obj: CXX_COMPILER__Vulka
 #############################################
 # Link the executable VulkanProject.exe
 
-build VulkanProject.exe: CXX_EXECUTABLE_LINKER__VulkanProject_Release CMakeFiles/VulkanProject.dir/main.cpp.obj CMakeFiles/VulkanProject.dir/app.cpp.obj CMakeFiles/VulkanProject.dir/Window.cpp.obj CMakeFiles/VulkanProject.dir/pipeline.cpp.obj CMakeFiles/VulkanProject.dir/swap_chain.cpp.obj CMakeFiles/VulkanProject.dir/device.cpp.obj CMakeFiles/VulkanProject.dir/buffer.cpp.obj CMakeFiles/VulkanProject.dir/model.cpp.obj CMakeFiles/VulkanProject.dir/game_object.cpp.obj CMakeFiles/VulkanProject.dir/renderer.cpp.obj CMakeFiles/VulkanProject.dir/render_system.cpp.obj CMakeFiles/VulkanProject.dir/camera.cpp.obj CMakeFiles/VulkanProject.dir/keyboard_handler.cpp.obj | C$:/msys64/ucrt64/lib/libvulkan-1.dll.a C$:/msys64/ucrt64/lib/libglfw3.dll.a
+build VulkanProject.exe: CXX_EXECUTABLE_LINKER__VulkanProject_Release CMakeFiles/VulkanProject.dir/main.cpp.obj CMakeFiles/VulkanProject.dir/app.cpp.obj CMakeFiles/VulkanProject.dir/Window.cpp.obj CMakeFiles/VulkanProject.dir/pipeline.cpp.obj CMakeFiles/VulkanProject.dir/swap_chain.cpp.obj CMakeFiles/VulkanProject.dir/device.cpp.obj CMakeFiles/VulkanProject.dir/buffer.cpp.obj CMakeFiles/VulkanProject.dir/model.cpp.obj CMakeFiles/VulkanProject.dir/game_object.cpp.obj CMakeFiles/VulkanProject.dir/renderer.cpp.obj CMakeFiles/VulkanProject.dir/render_system.cpp.obj CMakeFiles/VulkanProject.dir/camera.cpp.obj CMakeFiles/VulkanProject.dir/keyboard_handler.cpp.obj CMakeFiles/VulkanProject.dir/descriptors.cpp.obj | C$:/msys64/ucrt64/lib/libvulkan-1.dll.a C$:/msys64/ucrt64/lib/libglfw3.dll.a
   CONFIG = Release
   FLAGS = -O3 -DNDEBUG
   LINK_LIBRARIES = C:/msys64/ucrt64/lib/libvulkan-1.dll.a  C:/msys64/ucrt64/lib/libglfw3.dll.a  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32

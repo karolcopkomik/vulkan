@@ -4,6 +4,7 @@
 #include "game_object.hpp"
 #include "render_system.hpp"
 #include <glm/gtc/constants.hpp>
+#include "descriptors.hpp"
 
 #include <memory>
 #include <stdexcept>
@@ -21,6 +22,7 @@ namespace vw
         std::unique_ptr<SwapChain> swapChain;
         std::vector<VkCommandBuffer> commandBuffers;
         std::vector<GameObject> gameObjects;
+        std::unique_ptr<DescriptorPool> globalPool{};
 
         void loadGameObjects();
 
