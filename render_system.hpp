@@ -25,7 +25,7 @@ namespace vw
         
         public:
 
-        void renderGameObjects(FrameInfo &frameInfo , std::vector<GameObject> &gameObjects);
+        void renderGameObjects(FrameInfo &frameInfo);
 
         RenderSystem(Device &device,VkRenderPass renderPass, VkDescriptorSetLayout globalSetLayout);
 

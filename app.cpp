@@ -31,7 +31,7 @@ namespace vw
             cube.color = {1.f, 1.f, 1.f};
             cube.transform.translation = {0.5f,0.5f,0.f};
             cube.transform.scale = {3.f,1.5f,3.f};
-            gameObjects.push_back(std::move(cube));
+            gameObjects.emplace(cube.getId(),std::move(cube));
 
             std::shared_ptr<Model> model1 = Model::creatModelFomeFile(device,"models/flat_vase.obj");
 
@@ -40,7 +40,7 @@ namespace vw
             cube1.color = {1.f, 1.f, 1.f};
             cube1.transform.translation = {-0.5f,0.5f,0.f};
             cube1.transform.scale = {3.f,1.5f,3.f};
-            gameObjects.push_back(std::move(cube1));
+            gameObjects.emplace(cube1.getId(),std::move(cube1));
 
             std::shared_ptr<Model> quadModel = Model::creatModelFomeFile(device,"models/quad.obj");
 
@@ -49,7 +49,7 @@ namespace vw
             quad.color = {0.f, 0.5f, 0.f};
             quad.transform.translation = {0.f,0.5f,0.f};
             quad.transform.scale = {3.f,1.f,3.f};
-            gameObjects.push_back(std::move(quad));
+            gameObjects.emplace(quad.getId(),std::move(quad));
         }
         
 
@@ -118,7 +118,8 @@ namespace vw
                         frameTime,
                         commandBuffer,
                         camera,
-                        globalDescriptorSet[frameIndex]                        
+                        globalDescriptorSet[frameIndex],
+                        gameObjects                     
                     };
 
 
@@ -132,7 +133,7 @@ namespace vw
 
                     //render
                     renderer.beginSwapChainRenderPass(commandBuffer);
-                    renderSystem.renderGameObjects(frameInfo, gameObjects);
+                    renderSystem.renderGameObjects(frameInfo);
                     renderer.endSwapChainRenderPass(commandBuffer);
                     renderer.endFrame();
                 }

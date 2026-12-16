@@ -21,7 +21,7 @@ namespace vw
         Renderer renderer{window,device};
         std::unique_ptr<SwapChain> swapChain;
         std::vector<VkCommandBuffer> commandBuffers;
-        std::vector<GameObject> gameObjects;
+        GameObject::Map gameObjects;
         std::unique_ptr<DescriptorPool> globalPool{};
 
         void loadGameObjects();

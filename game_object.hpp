@@ -4,6 +4,7 @@
 
 #include <memory>
 #include <glm/gtc/matrix_transform.hpp>
+#include<unordered_map>
 
 namespace vw
 {
@@ -24,6 +25,7 @@ namespace vw
         public:
 
         using id_t = unsigned int;
+        using Map = std::unordered_map<id_t, GameObject>;
 
         static GameObject creatGameObject()
         {
