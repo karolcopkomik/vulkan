@@ -41,6 +41,12 @@ namespace vw
 
         void app::run()
         {
+            std::vector<std::unique_ptr<Buffer>> uboBuffer(SwapChain::MAX_FRAMES_IN_FLIGHT);
+            for(auto& buffer : uboBuffer)
+            {
+                buffer = std::make_unique<Buffer>(device,sizeof(GlobalUbo),1,VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT,VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT,device.properties.limits.minUniformBufferOffsetAlignment);
+                buffer->map();
+            }
             auto currentTime = std::chrono::high_resolution_clock::now();
             RenderSystem renderSystem{device,renderer.getSwapChainRenderPass()};
             Camera camera{};
@@ -48,9 +54,6 @@ namespace vw
 
             auto viewerObject =GameObject::creatGameObject();
             KeyboardHandler cameraControler{};
-
-            Buffer GlobalUboBuffer{device,sizeof(GlobalUbo),SwapChain::MAX_FRAMES_IN_FLIGHT,VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT,VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT,device.properties.limits.minUniformBufferOffsetAlignment};
-            GlobalUboBuffer.map();
 
 
             while (!window.shouldClose())
@@ -85,8 +88,8 @@ namespace vw
                     //update
                     GlobalUbo ubo{};
                     ubo.projectionView = camera.getProjection()*camera.getView();
-                    GlobalUboBuffer.writeToBuffer(&ubo,frameIndex);
-                    GlobalUboBuffer.flushIndex(frameIndex);
+                    uboBuffer[frameIndex]->writeToBuffer(&ubo);
+                    uboBuffer[frameIndex]->flush();
 
 
 
