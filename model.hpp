@@ -1,6 +1,7 @@
 #pragma once 
 
 #include "device.hpp"
+#include "buffer.hpp"
 #include "utils.hpp"
 
 #define GLM_ENABLE_EXPERIMENTAL
@@ -41,7 +42,7 @@ namespace vw
                 attributeDescriptions.push_back({0,0,VK_FORMAT_R32G32B32_SFLOAT,offsetof(Vertex, pos)});
                 attributeDescriptions.push_back({1,0,VK_FORMAT_R32G32B32_SFLOAT,offsetof(Vertex, color)});
                 attributeDescriptions.push_back({2,0,VK_FORMAT_R32G32B32_SFLOAT,offsetof(Vertex, normal)});
-                attributeDescriptions.push_back({3,0,VK_FORMAT_R32G32B32_SFLOAT,offsetof(Vertex, uv)});
+                attributeDescriptions.push_back({3,0,VK_FORMAT_R32G32_SFLOAT,offsetof(Vertex, uv)});
 
                 return attributeDescriptions;
             }
@@ -81,13 +82,11 @@ namespace vw
         private:
 
             Device& device;
-            VkBuffer vertexBuffer;
-            VkDeviceMemory vertexBufferMemory;
+            std::unique_ptr<Buffer> vertexBuffer;
             uint32_t vertexCount;
 
             bool hasIndexBuffer = false;
-            VkBuffer indexBuffer;
-            VkDeviceMemory indexBufferMemory;
+            std::unique_ptr<Buffer> indexBuffer;
             uint32_t indexCount;
     };
 };

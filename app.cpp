@@ -1,6 +1,7 @@
 #include "app.hpp"
 #include "camera.hpp"
 #include "keyboard_handler.hpp"
+#include "buffer.hpp"
 
 #define GLM_FORCE_RADIANS
 #define GLM_FORCE_DEPTH_ZERO_TO_ONE
@@ -10,9 +11,17 @@
 
 namespace vw
 {
+
+    struct GlobalUbo
+    {
+        glm::mat4 projectionView;
+        glm::vec3 lightDir = glm::normalize(glm::vec3(1.f,-3.f,-1.f));
+    };
+    
+
     void app::loadGameObjects()
         {
-            std::shared_ptr<Model> model = Model::creatModelFomeFile(device,"models/flat_vase.obj");
+            std::shared_ptr<Model> model = Model::creatModelFomeFile(device,"models/smooth_vase.obj");
 
             auto cube = GameObject::creatGameObject();
             cube.model = model;
@@ -40,6 +49,9 @@ namespace vw
             auto viewerObject =GameObject::creatGameObject();
             KeyboardHandler cameraControler{};
 
+            Buffer GlobalUboBuffer{device,sizeof(GlobalUbo),SwapChain::MAX_FRAMES_IN_FLIGHT,VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT,VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT,device.properties.limits.minUniformBufferOffsetAlignment};
+            GlobalUboBuffer.map();
+
 
             while (!window.shouldClose())
             {
@@ -59,8 +71,28 @@ namespace vw
 
                 if(auto commandBuffer = renderer.beginFrame())
                 {
+
+                    int frameIndex =renderer.getFrameIndex();
+                    
+                    FrameInfo frameInfo
+                    {
+                        frameIndex,
+                        frameTime,
+                        commandBuffer,
+                        camera
+                    };
+
+                    //update
+                    GlobalUbo ubo{};
+                    ubo.projectionView = camera.getProjection()*camera.getView();
+                    GlobalUboBuffer.writeToBuffer(&ubo,frameIndex);
+                    GlobalUboBuffer.flushIndex(frameIndex);
+
+
+
+                    //render
                     renderer.beginSwapChainRenderPass(commandBuffer);
-                    renderSystem.renderGameObjects(commandBuffer, gameObjects , camera);
+                    renderSystem.renderGameObjects(frameInfo, gameObjects);
                     renderer.endSwapChainRenderPass(commandBuffer);
                     renderer.endFrame();
                 }

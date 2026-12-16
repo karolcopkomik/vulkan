@@ -3,6 +3,7 @@
 #include "game_object.hpp"
 #include "camera.hpp"
 #include <glm/gtc/constants.hpp>
+#include "frame_info.hpp"
 
 #include <memory>
 #include <stdexcept>
@@ -24,7 +25,7 @@ namespace vw
         
         public:
 
-        void renderGameObjects(VkCommandBuffer commandBuffer , std::vector<GameObject> &gameObjects , const Camera &camera);
+        void renderGameObjects(FrameInfo &frameInfo , std::vector<GameObject> &gameObjects);
 
         RenderSystem(Device &device,VkRenderPass renderPass);
 

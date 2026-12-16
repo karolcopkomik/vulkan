@@ -16,12 +16,14 @@ add_executable(VulkanProject
     pipeline.cpp
     swap_chain.cpp
     device.cpp
+    buffer.cpp
     model.cpp
     game_object.cpp
     renderer.cpp
     render_system.cpp
     camera.cpp
     keyboard_handler.cpp
+    buffer.cpp
 )
 
 target_link_libraries(VulkanProject PRIVATE
