@@ -63,4 +63,14 @@ namespace vw
 
     }
 
+    GameObject GameObject::makePointLight(float intens, float radius, glm::vec3 color)
+    {
+        GameObject gameObj= creatGameObject();
+        gameObj.color = color;
+        gameObj.transform.scale = radius;
+        gameObj.pointLight = std::make_unique<PoinLightComponent>(intens);
+        return gameObj;
+
+    };
+
 } // namespace vw

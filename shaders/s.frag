@@ -15,7 +15,8 @@ layout(push_constant) uniform Push
 
 layout(set = 0,binding = 0) uniform GlobalUbo
 {
-    mat4 projectionViewMatrix;
+    mat4 projectionMatrix;
+    mat4 ViewMatrix;
     vec4 ambientLightColor;
     vec3 lightPos;
     vec4 color;

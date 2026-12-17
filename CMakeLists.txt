@@ -20,7 +20,8 @@ add_executable(VulkanProject
     model.cpp
     game_object.cpp
     renderer.cpp
-    render_system.cpp
+    systems/render_system.cpp
+    systems/poin_light_system.cpp
     camera.cpp
     keyboard_handler.cpp
     descriptors.cpp

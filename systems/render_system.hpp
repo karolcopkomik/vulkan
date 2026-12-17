@@ -1,9 +1,9 @@
-#include "Pipeline.hpp"
-#include "device.hpp"
-#include "game_object.hpp"
-#include "camera.hpp"
+#include "../Pipeline.hpp"
+#include "../device.hpp"
+#include "../game_object.hpp"
+#include "../camera.hpp"
+#include "../frame_info.hpp"
 #include <glm/gtc/constants.hpp>
-#include "frame_info.hpp"
 
 #include <memory>
 #include <stdexcept>

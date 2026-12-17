@@ -2,6 +2,7 @@
 #include "camera.hpp"
 #include "keyboard_handler.hpp"
 #include "buffer.hpp"
+#include "systems/poin_light_system.hpp"
 
 #define GLM_FORCE_RADIANS
 #define GLM_FORCE_DEPTH_ZERO_TO_ONE
@@ -11,17 +12,7 @@
 
 namespace vw
 {
-
-    struct GlobalUbo
-    {
-        glm::mat4 projectionView;
-        glm::vec4 ambientLightColor={1.f,1.f,1.f,0.02f};
-        glm::vec3 lightPos{-1.f};
-        uint32_t padding;
-        alignas(16) glm::vec4 lightColor{1.f};
-    };
     
-
     void app::loadGameObjects()
         {
             std::shared_ptr<Model> model = Model::creatModelFomeFile(device,"models/smooth_vase.obj");
@@ -82,6 +73,7 @@ namespace vw
 
             auto currentTime = std::chrono::high_resolution_clock::now();
             RenderSystem renderSystem{device,renderer.getSwapChainRenderPass(), globalSetLayout->getDescriptorSetLayout()};
+            PointLightSystem pointLightSystem{device,renderer.getSwapChainRenderPass(), globalSetLayout->getDescriptorSetLayout()};
             Camera camera{};
             camera.setViewTarget(glm::vec3(-1.f,-2.f,2.f), glm::vec3(0.0,0.0f,2.5f));
             
@@ -125,7 +117,8 @@ namespace vw
 
                     //update
                     GlobalUbo ubo{};
-                    ubo.projectionView = camera.getProjection()*camera.getView();
+                    ubo.projection = camera.getProjection();
+                    ubo.View = camera.getView();
                     uboBuffer[frameIndex]->writeToBuffer(&ubo);
                     uboBuffer[frameIndex]->flush();
 
@@ -134,6 +127,7 @@ namespace vw
                     //render
                     renderer.beginSwapChainRenderPass(commandBuffer);
                     renderSystem.renderGameObjects(frameInfo);
+                    pointLightSystem.render(frameInfo);
                     renderer.endSwapChainRenderPass(commandBuffer);
                     renderer.endFrame();
                 }

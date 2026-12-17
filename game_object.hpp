@@ -18,6 +18,12 @@ namespace vw
         glm::mat3 normalMatrix();
     };
     
+    struct PoinLightComponent
+    {
+        float lightIntensity = 1.f;
+
+    };
+    
 
     class GameObject
     {
@@ -27,11 +33,15 @@ namespace vw
         using id_t = unsigned int;
         using Map = std::unordered_map<id_t, GameObject>;
 
+        std::unique_ptr<PoinLightComponent> pointLight = nullptr;
+        
         static GameObject creatGameObject()
         {
             static id_t current_id = 0;
             return GameObject(current_id++);
         };
+
+        static GameObject makePointLight(float intens=10, float radius = 0.1f, glm::vec3 color = glm::vec3(1.f));
 
         GameObject(const GameObject &) = delete;
         GameObject &operator=(const GameObject &) = delete;

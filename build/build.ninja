@@ -139,13 +139,22 @@ build CMakeFiles/VulkanProject.dir/renderer.cpp.obj: CXX_COMPILER__VulkanProject
   OBJECT_FILE_DIR = CMakeFiles\VulkanProject.dir
   TARGET_SUPPORT_DIR = CMakeFiles\VulkanProject.dir
 
-build CMakeFiles/VulkanProject.dir/render_system.cpp.obj: CXX_COMPILER__VulkanProject_unscanned_Release C$:/C++/vulkan/5/render_system.cpp || cmake_object_order_depends_target_VulkanProject
+build CMakeFiles/VulkanProject.dir/systems/render_system.cpp.obj: CXX_COMPILER__VulkanProject_unscanned_Release C$:/C++/vulkan/5/systems/render_system.cpp || cmake_object_order_depends_target_VulkanProject
   CONFIG = Release
   DEFINES = -DGLFW_DLL
-  DEP_FILE = CMakeFiles\VulkanProject.dir\render_system.cpp.obj.d
+  DEP_FILE = CMakeFiles\VulkanProject.dir\systems\render_system.cpp.obj.d
   FLAGS = -O3 -DNDEBUG -std=gnu++17
   OBJECT_DIR = CMakeFiles\VulkanProject.dir
-  OBJECT_FILE_DIR = CMakeFiles\VulkanProject.dir
+  OBJECT_FILE_DIR = CMakeFiles\VulkanProject.dir\systems
+  TARGET_SUPPORT_DIR = CMakeFiles\VulkanProject.dir
+
+build CMakeFiles/VulkanProject.dir/systems/poin_light_system.cpp.obj: CXX_COMPILER__VulkanProject_unscanned_Release C$:/C++/vulkan/5/systems/poin_light_system.cpp || cmake_object_order_depends_target_VulkanProject
+  CONFIG = Release
+  DEFINES = -DGLFW_DLL
+  DEP_FILE = CMakeFiles\VulkanProject.dir\systems\poin_light_system.cpp.obj.d
+  FLAGS = -O3 -DNDEBUG -std=gnu++17
+  OBJECT_DIR = CMakeFiles\VulkanProject.dir
+  OBJECT_FILE_DIR = CMakeFiles\VulkanProject.dir\systems
   TARGET_SUPPORT_DIR = CMakeFiles\VulkanProject.dir
 
 build CMakeFiles/VulkanProject.dir/camera.cpp.obj: CXX_COMPILER__VulkanProject_unscanned_Release C$:/C++/vulkan/5/camera.cpp || cmake_object_order_depends_target_VulkanProject
@@ -183,7 +192,7 @@ build CMakeFiles/VulkanProject.dir/descriptors.cpp.obj: CXX_COMPILER__VulkanProj
 #############################################
 # Link the executable VulkanProject.exe
 
-build VulkanProject.exe: CXX_EXECUTABLE_LINKER__VulkanProject_Release CMakeFiles/VulkanProject.dir/main.cpp.obj CMakeFiles/VulkanProject.dir/app.cpp.obj CMakeFiles/VulkanProject.dir/Window.cpp.obj CMakeFiles/VulkanProject.dir/pipeline.cpp.obj CMakeFiles/VulkanProject.dir/swap_chain.cpp.obj CMakeFiles/VulkanProject.dir/device.cpp.obj CMakeFiles/VulkanProject.dir/buffer.cpp.obj CMakeFiles/VulkanProject.dir/model.cpp.obj CMakeFiles/VulkanProject.dir/game_object.cpp.obj CMakeFiles/VulkanProject.dir/renderer.cpp.obj CMakeFiles/VulkanProject.dir/render_system.cpp.obj CMakeFiles/VulkanProject.dir/camera.cpp.obj CMakeFiles/VulkanProject.dir/keyboard_handler.cpp.obj CMakeFiles/VulkanProject.dir/descriptors.cpp.obj | C$:/msys64/ucrt64/lib/libvulkan-1.dll.a C$:/msys64/ucrt64/lib/libglfw3.dll.a
+build VulkanProject.exe: CXX_EXECUTABLE_LINKER__VulkanProject_Release CMakeFiles/VulkanProject.dir/main.cpp.obj CMakeFiles/VulkanProject.dir/app.cpp.obj CMakeFiles/VulkanProject.dir/Window.cpp.obj CMakeFiles/VulkanProject.dir/pipeline.cpp.obj CMakeFiles/VulkanProject.dir/swap_chain.cpp.obj CMakeFiles/VulkanProject.dir/device.cpp.obj CMakeFiles/VulkanProject.dir/buffer.cpp.obj CMakeFiles/VulkanProject.dir/model.cpp.obj CMakeFiles/VulkanProject.dir/game_object.cpp.obj CMakeFiles/VulkanProject.dir/renderer.cpp.obj CMakeFiles/VulkanProject.dir/systems/render_system.cpp.obj CMakeFiles/VulkanProject.dir/systems/poin_light_system.cpp.obj CMakeFiles/VulkanProject.dir/camera.cpp.obj CMakeFiles/VulkanProject.dir/keyboard_handler.cpp.obj CMakeFiles/VulkanProject.dir/descriptors.cpp.obj | C$:/msys64/ucrt64/lib/libvulkan-1.dll.a C$:/msys64/ucrt64/lib/libglfw3.dll.a
   CONFIG = Release
   FLAGS = -O3 -DNDEBUG
   LINK_LIBRARIES = C:/msys64/ucrt64/lib/libvulkan-1.dll.a  C:/msys64/ucrt64/lib/libglfw3.dll.a  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
