@@ -41,6 +41,27 @@ namespace vw
             quad.transform.translation = {0.f,0.5f,0.f};
             quad.transform.scale = {3.f,1.f,3.f};
             gameObjects.emplace(quad.getId(),std::move(quad));
+
+            
+
+            std::vector<glm::vec3> lightColors{
+                {1.f, .1f, .1f},
+                {.1f, .1f, 1.f},
+                {.1f, 1.f, .1f},
+                {1.f, 1.f, .1f},
+                {.1f, 1.f, 1.f},
+                {1.f, 1.f, 1.f}  //
+            };
+
+            for(int i = 0; i < static_cast<int>(lightColors.size()); i++)
+            {
+                auto pointLight = GameObject::makePointLight(0.4f,0.05);
+                pointLight.color = lightColors[i];
+                auto rotateAngle = glm::rotate(glm::mat4(1.f),(i*glm::two_pi<float>()/lightColors.size()),{0.0f,-1.0f,0.0f});
+                pointLight.transform.translation = glm::vec3(rotateAngle * glm::vec4(-1.f,-1.f,-1.f,1.f));
+                gameObjects.emplace(pointLight.getId(),std::move(pointLight));
+            }
+
         }
         
 
@@ -119,6 +140,8 @@ namespace vw
                     GlobalUbo ubo{};
                     ubo.projection = camera.getProjection();
                     ubo.View = camera.getView();
+                    ubo.interseView = camera.getInverseView();
+                    pointLightSystem.update(frameInfo, ubo);
                     uboBuffer[frameIndex]->writeToBuffer(&ubo);
                     uboBuffer[frameIndex]->flush();
 

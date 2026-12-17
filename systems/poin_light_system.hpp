@@ -10,6 +10,7 @@
 
 namespace vw
 {
+
     class PointLightSystem
     {
     private:
@@ -25,7 +26,7 @@ namespace vw
         
         public:
 
-        void update(); //
+        void update(FrameInfo &info, GlobalUbo &ubo);
         void render(FrameInfo &frameInfo);
 
         PointLightSystem(Device &device,VkRenderPass renderPass, VkDescriptorSetLayout globalSetLayout);

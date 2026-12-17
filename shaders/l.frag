@@ -3,14 +3,30 @@
 layout(location = 0) in vec2 fragOffset;
 layout(location = 0) out vec4 outColor;
 
+struct PointLight
+{
+    vec4 position;
+    vec4 color;
+};
+
 layout(set = 0,binding = 0) uniform GlobalUbo
 {
     mat4 projectionMatrix;
     mat4 ViewMatrix;
+    mat4 invView;
     vec4 ambientLightColor;
-    vec3 lightPos;
-    vec4 color;
+    PointLight pointLights[10];
+    int numLights;
 } ubo;
+
+layout(push_constant) uniform Push
+{
+    vec4 position;
+    vec4 color;
+    float radius;
+}push;
+
+const float PI = 3.1415926538;
 
 void main()
 {
@@ -19,5 +35,6 @@ void main()
     {
         discard;
     }
-    outColor = vec4(ubo.color.xyz,1);
+    float alpha = 0.5 * (cos(dis * PI) + 1.0);
+    outColor = vec4(push.color.rgb, alpha);
 }

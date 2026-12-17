@@ -9,6 +9,13 @@ namespace vw
 {
     struct PipelineConfigInfo {
 
+
+    PipelineConfigInfo() = default;
+    PipelineConfigInfo(const PipelineConfigInfo&) = delete;
+    PipelineConfigInfo& operator=(const PipelineConfigInfo&) = delete;
+    PipelineConfigInfo(PipelineConfigInfo&&) noexcept = default;
+    PipelineConfigInfo& operator=(PipelineConfigInfo&&) noexcept = default;
+
   VkPipelineInputAssemblyStateCreateInfo inputAssemblyInfo;
   VkPipelineRasterizationStateCreateInfo rasterizationInfo;
   VkPipelineMultisampleStateCreateInfo multisampleInfo;
@@ -32,6 +39,7 @@ namespace vw
             Pipeline& operator=(const Pipeline&) = delete;
 
             static PipelineConfigInfo defaultPipelineConfigInfo();
+            static void EnableAlphaBlending(PipelineConfigInfo& configInfo);
 
             void bind(VkCommandBuffer commandBuffer);
 

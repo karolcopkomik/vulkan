@@ -67,8 +67,9 @@ namespace vw
     {
         GameObject gameObj= creatGameObject();
         gameObj.color = color;
-        gameObj.transform.scale = radius;
-        gameObj.pointLight = std::make_unique<PoinLightComponent>(intens);
+        gameObj.transform.scale = glm::vec3{radius};
+        gameObj.pointLight = std::make_unique<PoinLightComponent>();
+        gameObj.pointLight->lightIntensity = intens;
         return gameObj;
 
     };

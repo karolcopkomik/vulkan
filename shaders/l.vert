@@ -11,14 +11,28 @@ const vec2 OFFSETS[6] = vec2[](
 
 layout(location = 0) out vec2 fragOffset;
 
+struct PointLight
+{
+    vec4 position;
+    vec4 color;
+};
+
 layout(set = 0,binding = 0) uniform GlobalUbo
 {
     mat4 projectionMatrix;
     mat4 ViewMatrix;
+    mat4 invView;
     vec4 ambientLightColor;
-    vec3 lightPos;
-    vec4 color;
+    PointLight pointLights[10];
+    int numLights;
 } ubo;
+
+layout(push_constant) uniform Push
+{
+    vec4 position;
+    vec4 color;
+    float radius;
+}push;
 
 const float LightRadius = 0.1;
 
@@ -29,7 +43,7 @@ void main()
     vec3 cameraRightWorld = vec3(ubo.ViewMatrix[0][0],ubo.ViewMatrix[1][0],ubo.ViewMatrix[2][0]);
     vec3 cameraUpWorld = vec3(ubo.ViewMatrix[0][1],ubo.ViewMatrix[1][1],ubo.ViewMatrix[2][1]);
 
-    vec3 positionWorld = ubo.lightPos.xyz + (LightRadius * fragOffset.x * cameraRightWorld) + (LightRadius * fragOffset.y * cameraUpWorld);
+    vec3 positionWorld = push.position.xyz + (push.radius * fragOffset.x * cameraRightWorld) + (push.radius * fragOffset.y * cameraUpWorld);
 
     gl_Position = ubo.projectionMatrix * ubo.ViewMatrix * vec4(positionWorld,1);
 
